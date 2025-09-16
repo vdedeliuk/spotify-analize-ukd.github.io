@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналіз продукту: Spotify</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #1a1a1a;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-btn.active {
+            border-bottom-color: #1DB954;
+            color: #1DB954;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Аналіз продукту: Spotify</h1>
+            <p class="text-lg text-gray-500 mt-2">Коваленко Іван - КН-41</p>
+        </header>
+
+        <nav class="flex justify-center border-b border-gray-200 mb-8 space-x-4 md:space-x-8">
+            <button class="tab-btn active py-4 px-2 text-sm md:text-base" data-tab="customer">Користувач</button>
+            <button class="tab-btn py-4 px-2 text-sm md:text-base" data-tab="market">Ринок</button>
+            <button class="tab-btn py-4 px-2 text-sm md:text-base" data-tab="competition">Конкуренція</button>
+            <button class="tab-btn py-4 px-2 text-sm md:text-base" data-tab="business">Пропозиція та Бізнес</button>
+        </nav>
+
+        <main>
+            <section id="customer" class="content-section active">
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Цей розділ присвячений аналізу цільової аудиторії Spotify. Ми розглянемо типовий портрет користувача та визначимо ключові потреби, які продукт задовольняє, щоб зрозуміти мотивацію та очікування слухачів.</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <h2 class="text-2xl font-semibold mb-4 text-gray-800">Портрет користувача (User Persona)</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="font-bold text-lg">Анна, 22 роки</h3>
+                                <p class="text-gray-500">Студентка університету, вивчає графічний дизайн.</p>
+                            </div>
+                            <p class="text-gray-700">Анна проводить багато часу за ноутбуком, працюючи над проєктами, і любить слухати музику для натхнення та концентрації. Вона активна в соціальних мережах, слідкує за новими трендами та ділиться улюбленими треками з друзями. Музика є важливою частиною її життя, від ранкових поїздок до вечірніх посиденьок.</p>
+                            <div>
+                                <h4 class="font-semibold text-gray-700">Цілі:</h4>
+                                <ul class="list-disc list-inside text-gray-600">
+                                    <li>Мати доступ до великої бібліотеки музики.</li>
+                                    <li>Відкривати для себе нових виконавців та жанри.</li>
+                                    <li>Створювати власні плейлисти для різних настроїв.</li>
+                                    <li>Слухати музику без перерви на рекламу.</li>
+                                </ul>
+                            </div>
+                             <div>
+                                <h4 class="font-semibold text-gray-700">Проблеми:</h4>
+                                <ul class="list-disc list-inside text-gray-600">
+                                    <li>Обмежений бюджет на платні підписки.</li>
+                                    <li>Реклама, що перериває прослуховування.</li>
+                                    <li>Складність у пошуку справді якісних, нішевих треків.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2 class="text-2xl font-semibold mb-4 text-gray-800">Ключові потреби користувача</h2>
+                         <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✓</span>
+                                <div>
+                                    <h3 class="font-semibold">Необмежений доступ до музики</h3>
+                                    <p class="text-gray-600">Користувачі хочуть мати можливість слухати будь-яку пісню в будь-який час і в будь-якому місці.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✓</span>
+                                <div>
+                                    <h3 class="font-semibold">Персоналізація та рекомендації</h3>
+                                    <p class="text-gray-600">Потреба в алгоритмах, які пропонують нову музику на основі вподобань, допомагаючи відкривати нові горизонти.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✓</span>
+                                <div>
+                                    <h3 class="font-semibold">Кросплатформеність та офлайн-доступ</h3>
+                                    <p class="text-gray-600">Можливість слухати музику на різних пристроях (телефон, ПК, смарт-годинник) та завантажувати треки для прослуховування без інтернету.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✓</span>
+                                <div>
+                                    <h3 class="font-semibold">Соціальна інтеграція</h3>
+                                    <p class="text-gray-600">Бажання ділитися музикою з друзями, переглядати їхні плейлисти та спільно слухати музику.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="market" class="content-section">
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">У цьому розділі ми аналізуємо ринок музичного стрімінгу, на якому працює Spotify. Розглянемо ключові сегменти аудиторії, їхні характеристики та потреби, а також оцінимо розмір та потенціал зростання ринку.</p>
+                <div class="card mb-8">
+                    <h2 class="text-2xl font-semibold mb-4 text-center">Визначення сегментів ринку</h2>
+                    <div class="flex flex-wrap justify-center gap-2 mb-6">
+                        <button class="segment-btn bg-gray-200 text-gray-800 py-2 px-4 rounded-full transition hover:bg-green-200 focus:outline-none" data-segment="casual">Казуальні слухачі</button>
+                        <button class="segment-btn bg-gray-200 text-gray-800 py-2 px-4 rounded-full transition hover:bg-green-200 focus:outline-none" data-segment="aficionados">Музичні ентузіасти</button>
+                        <button class="segment-btn bg-gray-200 text-gray-800 py-2 px-4 rounded-full transition hover:bg-green-200 focus:outline-none" data-segment="creators">Автори контенту</button>
+                    </div>
+                    <div id="segment-details" class="p-4 bg-gray-50 rounded-lg min-h-[200px]">
+                        <p class="text-gray-500 text-center">Оберіть сегмент, щоб переглянути детальний опис.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                     <h2 class="text-2xl font-semibold mb-4 text-center">Розмір та зростання ринку</h2>
+                     <p class="text-center text-gray-600 mb-6">Глобальний ринок музичного стрімінгу продовжує стабільно зростати завдяки збільшенню кількості користувачів смартфонів та поширенню швидкісного інтернету.</p>
+                    <div class="chart-container">
+                        <canvas id="marketSizeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="competition" class="content-section">
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Конкурентне середовище у сфері музичного стрімінгу є надзвичайно насиченим. Тут ми проаналізуємо основних конкурентів Spotify, їхні сильні та слабкі сторони, а також порівняємо їхні позиції на ринку.</p>
+                 <div class="card">
+                    <h2 class="text-2xl font-semibold mb-4 text-center">Аналіз конкурентів</h2>
+                    <p class="text-center text-gray-600 mb-6">Кількість платних підписників є ключовим показником успішності на ринку. Spotify лідирує, але конкуренти активно нарощують свою аудиторію.</p>
+                    <div class="chart-container">
+                        <canvas id="competitorChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="business" class="content-section">
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Цей розділ розкриває бізнес-аспекти Spotify. Ми сформулюємо ціннісну пропозицію продукту, розглянемо його бізнес-модель, визначимо ключові бізнес-цілі та окреслимо предметну область, в якій компанія веде свою діяльність.</p>
+                 <div class="space-y-8">
+                    <div class="card">
+                        <h2 class="text-2xl font-semibold mb-4">Ціннісна пропозиція</h2>
+                        <blockquote class="border-l-4 border-green-500 pl-4 py-2 text-lg text-gray-700 bg-green-50 rounded-r-lg">
+                            <p><b class="text-gray-800">Наш</b> сервіс Spotify <b class="text-gray-800">допомагає</b> поціновувачам музики, <b class="text-gray-800">які хочуть</b> мати доступ до будь-якої музики та відкривати для себе нове, <b class="text-gray-800">за допомогою</b> персоналізованих рекомендацій та величезної аудіотеки, доступної на всіх пристроях.</p>
+                        </blockquote>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="text-2xl font-semibold mb-4">Бізнес-модель</h2>
+                        <div class="grid md:grid-cols-2 gap-6 text-center">
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <h3 class="text-xl font-bold text-gray-800">Freemium</h3>
+                                <p class="text-gray-600 mt-2">Безкоштовний доступ до музики з обмеженнями. Монетизація відбувається за рахунок показу реклами між треками.</p>
+                                <ul class="text-left mt-4 space-y-2 text-gray-700">
+                                    <li>- Прослуховування з рекламою</li>
+                                    <li>- Обмежена кількість пропусків треків</li>
+                                    <li>- Тільки онлайн-прослуховування</li>
+                                </ul>
+                            </div>
+                             <div class="p-4 border-2 border-green-500 rounded-lg bg-green-50">
+                                <h3 class="text-xl font-bold text-green-600">Premium</h3>
+                                <p class="text-gray-600 mt-2">Платна підписка, що надає повний функціонал без обмежень. Основне джерело доходу компанії.</p>
+                                <ul class="text-left mt-4 space-y-2 text-gray-700">
+                                    <li>+ Відсутність реклами</li>
+                                    <li>+ Необмежені пропуски</li>
+                                    <li>+ Офлайн-режим та висока якість звуку</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="card">
+                            <h2 class="text-2xl font-semibold mb-4">Бізнес-цілі</h2>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-center"><span class="text-green-500 mr-3">🎯</span>Збільшення кількості Premium-підписників на 15% щорічно.</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-3">🎯</span>Розширення ринку подкастів та аудіокниг.</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-3">🎯</span>Інновації в алгоритмах персоналізації для утримання користувачів.</li>
+                                <li class="flex items-center"><span class="text-green-500 mr-3">🎯</span>Вихід на нові ринки в Азії та Африці.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h2 class="text-2xl font-semibold mb-4">Предметна область</h2>
+                            <p class="text-gray-700">Spotify працює в індустрії цифрової дистрибуції аудіоконтенту. Це висококонкурентна сфера, що включає музичний стрімінг, подкастинг, радіо та аудіокниги. Ключовими факторами успіху є технології персоналізації, ексклюзивний контент, партнерства з артистами та лейблами, а також зручний користувацький досвід на всіх платформах.</p>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const target = tab.getAttribute('data-tab');
+                    contentSections.forEach(section => {
+                        if (section.id === target) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            const segmentButtons = document.querySelectorAll('.segment-btn');
+            const segmentDetailsContainer = document.getElementById('segment-details');
+
+            const segmentData = {
+                casual: {
+                    title: 'Казуальні слухачі',
+                    description: 'Цей сегмент є найбільшим. Користувачі слухають музику фоново під час роботи, навчання чи поїздок. Вони віддають перевагу популярним чартам та готовим плейлистам. Зазвичай користуються безкоштовною версією і не готові платити за додаткові функції.',
+                    needs: ['Простий інтерфейс', 'Готові плейлисти', 'Мінімум налаштувань']
+                },
+                aficionados: {
+                    title: 'Музичні ентузіасти',
+                    description: 'Для них музика — це хобі. Вони активно шукають нових виконавців, цікавляться рідкісними жанрами та цінують високу якість звуку. Цей сегмент є основним джерелом Premium-підписників. Вони створюють власні плейлисти та слідкують за артистами.',
+                    needs: ['Висока якість аудіо', 'Доступ до ексклюзивного контенту', 'Потужні інструменти для пошуку']
+                },
+                creators: {
+                    title: 'Автори контенту',
+                    description: 'Це музиканти, діджеї, подкастери, які використовують платформу для просування своєї творчості. Для них важливі інструменти аналітики (Spotify for Artists), можливість потрапити в редакційні плейлисти та взаємодіяти зі своєю аудиторією.',
+                    needs: ['Статистика прослуховувань', 'Інструменти для промо', 'Монетизація контенту']
+                }
+            };
+            
+            function updateSegmentDetails(segmentKey) {
+                const data = segmentData[segmentKey];
+                segmentDetailsContainer.innerHTML = `
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">${data.title}</h3>
+                    <p class="text-gray-600 mb-3">${data.description}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${data.needs.map(need => `<span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">${need}</span>`).join('')}
+                    </div>
+                `;
+            }
+            
+            segmentButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const segmentKey = button.getAttribute('data-segment');
+                    updateSegmentDetails(segmentKey);
+                });
+            });
+
+            const marketSizeCtx = document.getElementById('marketSizeChart').getContext('2d');
+            new Chart(marketSizeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2022', '2023', '2024 (прогноз)', '2025 (прогноз)'],
+                    datasets: [{
+                        label: 'Обсяг ринку (млрд $)',
+                        data: [36.1, 41.5, 47.2, 53.4],
+                        backgroundColor: 'rgba(29, 185, 84, 0.7)',
+                        borderColor: 'rgba(29, 185, 84, 1)',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Динаміка зростання глобального ринку музичного стрімінгу'
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#e5e7eb'
+                            }
+                        },
+                        x: {
+                             grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            const competitorCtx = document.getElementById('competitorChart').getContext('2d');
+            new Chart(competitorCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Spotify', 'Apple Music', 'Tencent Music', 'Amazon Music', 'YouTube Music'],
+                    datasets: [{
+                        label: 'Кількість Premium-підписників (млн)',
+                        data: [236, 98, 94, 82, 80],
+                        backgroundColor: [
+                            'rgba(29, 185, 84, 0.7)',
+                            'rgba(156, 163, 175, 0.7)',
+                            'rgba(239, 68, 68, 0.7)',
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(255, 0, 0, 0.7)',
+                        ],
+                        borderColor: [
+                            '#1DB954',
+                            '#9ca3af',
+                            '#ef4444',
+                            '#3b82f6',
+                            '#FF0000',
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Кількість платних підписників за сервісами (2023)'
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#e5e7eb'
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
